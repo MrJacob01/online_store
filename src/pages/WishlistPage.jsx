@@ -2,6 +2,9 @@ import React from 'react';
 import ProductCard from '../components/ProductCard';
 import { ArrowLeft, Heart } from 'lucide-react';
 
+// import React, {useEffect, useState} from 'react';
+// import { getProducts } from "../services/api";
+
 const WishlistPage = ({
   wishlistItems,
   setCurrentPage,
@@ -11,51 +14,77 @@ const WishlistPage = ({
   updateQuantity,
   getItemQuantityInCart,
   formatPrice,
-}) => (
-  <div className="container mx-auto px-4 py-6">
-    <div className="bg-white rounded-lg shadow-sm p-6">
-      <div className="flex items-center mb-6">
-        <button
-          onClick={() => setCurrentPage('catalog')}
-          className="flex items-center text-gray-600 hover:text-blue-600 mr-4 transition-colors"
-        >
-          <ArrowLeft className="h-5 w-5 mr-1" />
-          Назад к каталогу
-        </button>
-        <h2 className="text-2xl font-bold text-gray-800">Избранное</h2>
-      </div>
+}) => {
+  // // ###############################
+  // const [ProductItemApi, setProductItemApi] = useState([]);
 
-      {wishlistItems.length === 0 ? (
-        <div className="text-center py-12">
-          <Heart className="h-16 w-16 text-gray-300 mx-auto mb-4" />
-          <p className="text-gray-500 mb-4">Ваш список избранного пуст</p>
+  // useEffect(() => {
+  //   getProducts().then(setProductItemApi).catch(console.error);
+  // }, []);
+  // ###############################
+
+  return (
+  //   <div>
+  //     <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "1rem" }}>
+  //       {ProductItemApi.map((p) => (
+  //         <div key={p.id} style={{ border: "1px solid #ddd", padding: "1rem" }}>
+  //           <h4>{p.name}</h4>
+  //           <p>{p.description}</p>
+  //           <p><b>${p.price}</b></p>
+  //         </div>
+  //       ))}
+  //     </div>
+  //   </div>
+  // );
+
+
+
+    <div className="container mx-auto px-4 py-6">
+      <div className="bg-white rounded-lg shadow-sm p-6">
+        <div className="flex items-center mb-6">
           <button
             onClick={() => setCurrentPage('catalog')}
-            className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+            className="flex items-center text-gray-600 hover:text-blue-600 mr-4 transition-colors"
           >
-            Перейти к покупкам
+            <ArrowLeft className="h-5 w-5 mr-1" />
+            Назад к каталогу
           </button>
+          <h2 className="text-2xl font-bold text-gray-800">Избранное</h2>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {wishlistItems.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              wishlistItems={wishlistItems}
-              toggleWishlist={toggleWishlist}
-              removeFromWishlist={removeFromWishlist}
-              addToCart={addToCart}
-              updateQuantity={updateQuantity}
-              getItemQuantityInCart={getItemQuantityInCart}
-              formatPrice={formatPrice}
-              showSizeSelector={true}
-            />
-          ))}
-        </div>
-      )}
+
+        {wishlistItems.length === 0 ? (
+          <div className="text-center py-12">
+            <Heart className="h-16 w-16 text-gray-300 mx-auto mb-4" />
+            <p className="text-gray-500 mb-4">Ваш список избранного пуст</p>
+            <button
+              onClick={() => setCurrentPage('catalog')}
+              className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              Перейти к покупкам
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {wishlistItems.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                wishlistItems={wishlistItems}
+                toggleWishlist={toggleWishlist}
+                removeFromWishlist={removeFromWishlist}
+                addToCart={addToCart}
+                updateQuantity={updateQuantity}
+                getItemQuantityInCart={getItemQuantityInCart}
+                formatPrice={formatPrice}
+                showSizeSelector={true}
+              />
+            ))}
+          </div>
+        )}
+      </div>
     </div>
-  </div>
-);
+  );
+}
 
 export default WishlistPage;
+

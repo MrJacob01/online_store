@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, {useState } from 'react';
 import { Heart, X, Minus, Plus } from 'lucide-react';
+// import { getProducts } from "../services/api";
 
 const ProductCard = ({
   product,
@@ -14,8 +15,18 @@ const ProductCard = ({
   const [selectedSize, setSelectedSize] = useState('');
   const quantityInCart = getItemQuantityInCart(product.id, selectedSize || null);
 
+  // ###############################
+  // const [ProductItemApi, setProductItemApi] = useState([]);
+
+  // useEffect(() => {
+  //   // Fetch products
+  //   getProducts().then((res) => setProductItemApi(res.data));
+  // }, []);
+  // ###############################
+
   return (
-    <div className="border border-gray-200 rounded-lg p-4 transition-all transform group">
+
+   <div className="border border-gray-200 rounded-lg p-4 transition-all transform group">
       <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg mb-4 relative overflow-hidden group-hover:shadow-lg transition-all">
         <img 
           src={product.image} 

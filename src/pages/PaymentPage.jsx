@@ -31,14 +31,30 @@ const PaymentPage = ({
         });
         mapRef.current = map;
 
-        // Try to center on user's location (optional)
+        // Automatically center on user's location
         try {
           window.ymaps.geolocation.get().then((res) => {
             const geoObj = res.geoObjects.get(0);
             const coords = geoObj && geoObj.geometry && geoObj.geometry.getCoordinates
               ? geoObj.geometry.getCoordinates()
               : null;
-            if (coords) map.setCenter(coords, 12);
+            if (coords) {
+              map.setCenter(coords, 14);
+              placemarkRef.current = new window.ymaps.Placemark(coords, {}, { preset: 'islands#redDotIcon' });
+              map.geoObjects.add(placemarkRef.current);
+
+              // Reverse geocode to get the address
+              window.ymaps.geocode(coords).then((result) => {
+                const firstGeoObject = result.geoObjects.get(0);
+                const addressLine = firstGeoObject ? firstGeoObject.getAddressLine() : '';
+                if (mounted) {
+                  setOrderData((prev) => ({
+                    ...prev,
+                    address: `${addressLine} (${coords[0].toFixed(6)}, ${coords[1].toFixed(6)})`,
+                  }));
+                }
+              });
+            }
           }).catch(() => {});
         } catch (e) {}
 
@@ -51,7 +67,7 @@ const PaymentPage = ({
           if (placemarkRef.current) {
             placemarkRef.current.geometry.setCoordinates(coords);
           } else {
-            placemarkRef.current = new window.ymaps.Placemark(coords, {}, { draggable: false });
+            placemarkRef.current = new window.ymaps.Placemark(coords, {}, { preset: 'islands#redDotIcon' });
             map.geoObjects.add(placemarkRef.current);
           }
 
@@ -61,14 +77,14 @@ const PaymentPage = ({
             const first = res.geoObjects.get(0);
             const addressLine = first ? first.getAddressLine() : `${coords[0].toFixed(6)}, ${coords[1].toFixed(6)}`;
             if (mounted) {
-              setOrderData(prev => ({
+              setOrderData((prev) => ({
                 ...prev,
                 address: `${addressLine} (${coords[0].toFixed(6)}, ${coords[1].toFixed(6)})`,
               }));
             }
           } catch {
             if (mounted) {
-              setOrderData(prev => ({
+              setOrderData((prev) => ({
                 ...prev,
                 address: `${coords[0].toFixed(6)}, ${coords[1].toFixed(6)}`,
               }));

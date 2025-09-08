@@ -1,13 +1,20 @@
-import { useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import Header from './components/common/Header';
 import CatalogPage from './pages/CatalogPage';
 import CartPage from './pages/CartPage';
 import WishlistPage from './pages/WishlistPage';
 import PaymentPage from './pages/PaymentPage';
 import UserPage from './pages/UserPage';
-import { categories, products as initialProducts } from './data/products';
+import { products as initialProducts } from './data/products';
 import { formatPrice, getTotalItems, getTotalPrice } from './utils';
-// import getCategories from './services/api'; 
+import {CategoryService} from './services/api';
+import BottomNav from './components/BottomNav';
+import OrdersPage from './pages/OrdersPage';
+import AddressPage from './pages/AddressPage';
+import DeliveryTimesPage from './pages/DeliveryTimesPage';
+import SettingsPage from './pages/SettingsPage';
+import SupportPage from './pages/SupportPage';
+
 
 const ClothesUpStore = () => {
   // const apiproducts = getCategories();
@@ -28,7 +35,23 @@ const ClothesUpStore = () => {
 
   // New state: orders history and saved user info
   const [orders, setOrders] = useState([]);
-  const [userInfo, setUserInfo] = useState({ firstName: 'Yoqub', lastName: 'Abdulazizov', phone: '+998909219885', address: 'Tashkent, Olmazor, Sadoqat, 8a' });
+  const [userInfo, setUserInfo] = useState({
+    firstName: 'Yoqub',
+    lastName: 'Doe',
+    phone: '+998909219885',
+    address: 'Tashkent, Olmazor, Sadoqat, 8a'
+  });
+  
+  
+  
+    // ##########################################################################
+    const [categories, setCategories] = useState([]);
+
+    useEffect(() => {
+      CategoryService.getAll().then(setCategories).catch(console.error);
+    }, []);
+  // ###########################################################################
+
 
   // Products data (static for now — not mutated)
   const productsState = initialProducts;
@@ -104,7 +127,7 @@ const ClothesUpStore = () => {
   // Use editable productsState for catalog filtering
   const getFilteredAndSortedProducts = () => {
     let filtered = [...(productsState[selectedCategory] || [])];
-    
+
     if (searchQuery) {
       filtered = filtered.filter(product =>
         (product.name || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -180,8 +203,15 @@ const ClothesUpStore = () => {
     }, 2000);
   };
 
+  useEffect(() => {
+    // Automatically set the first category as selected when categories are loaded
+    if (categories.length > 0 && !selectedCategory) {
+      setSelectedCategory(categories[0].id);
+    }
+  }, [categories, selectedCategory]);
+
   return (
-    <div className="min-h-screen bg-gray-50 relative">
+    <div className="min-h-screen bg-gray-50 relative pb-20">
       <Header
         onPageChange={setCurrentPage}
         cartItemsCount={getTotalItems(cartItems)}
@@ -192,7 +222,6 @@ const ClothesUpStore = () => {
       {currentPage === 'catalog' && (
         
         <CatalogPage
-          // apiproducts = {apiproducts}
           categories={categories}
           selectedCategory={selectedCategory}
           setSelectedCategory={setSelectedCategory}
@@ -247,7 +276,6 @@ const ClothesUpStore = () => {
         />
       )}
 
-      {/* New: User page */}
       {currentPage === 'user' && (
         <UserPage
           orders={orders}
@@ -256,8 +284,47 @@ const ClothesUpStore = () => {
           setOrders={setOrders}
           setCurrentPage={setCurrentPage}
           formatPrice={formatPrice}
+          cartCount={getTotalItems(cartItems)}        // added
+          savedCount={wishlistItems.length}           // added
         />
       )}
+
+      {/* New standalone pages */}
+      {currentPage === 'orders' && (
+        <OrdersPage
+          orders={orders}
+          setOrders={setOrders}
+          setCurrentPage={setCurrentPage}
+          formatPrice={formatPrice}
+        />
+      )}
+
+      {currentPage === 'address' && (
+        <AddressPage
+          userInfo={userInfo}
+          setUserInfo={setUserInfo}
+          setCurrentPage={setCurrentPage}
+        />
+      )}
+
+      {currentPage === 'delivery' && (
+        <DeliveryTimesPage setCurrentPage={setCurrentPage} />
+      )}
+
+      {currentPage === 'settings' && (
+        <SettingsPage setCurrentPage={setCurrentPage} />
+      )}
+
+      {currentPage === 'support' && (
+        <SupportPage setCurrentPage={setCurrentPage} />
+      )}
+
+      <BottomNav 
+        currentPage={currentPage} 
+        setCurrentPage={setCurrentPage} 
+        cartCount={getTotalItems(cartItems)}
+        wishlistCount={wishlistItems.length}
+      />
     </div>
   );
 };

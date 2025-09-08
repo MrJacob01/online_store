@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingCart, Phone, Clock, Heart, User } from 'lucide-react';
+// import { Phone, Clock} from 'lucide-react';
 
 /**
  * Header component with navigation and cart/wishlist counters
@@ -14,8 +14,7 @@ const Header = ({
   cartItemsCount = 0, 
   wishlistCount = 0, 
   notification = null
-}) => {
-  return (
+}) => (
     <div className="relative">
       {/* Notification */}
       {notification && (
@@ -27,29 +26,28 @@ const Header = ({
       {/* Header */}
       <header className="bg-white shadow-sm border-b sticky top-0 z-40">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <div 
-              className="text-2xl font-bold bg-blue-500 bg-clip-text text-transparent cursor-pointer transition-transform"
+          <div className="relative container mx-auto px-4 py-3 flex items-center justify-between">
+            <div
+              className="absolute left-1/2 transform -translate-x-1/2 text-2xl font-bold bg-blue-500 bg-clip-text text-transparent cursor-pointer transition-transform"
               onClick={() => onPageChange ? onPageChange('catalog') : null}
             >
               OnlineShop
             </div>
           </div>
 
-          <div className="flex items-center space-x-4">
+
+          {/* <div className="flex items-center space-x-2">
             <div className="hidden md:flex flex-col text-right">
               <div className="flex items-center text-sm text-gray-600">
-                <Phone className="h-4 w-4 mr-1" />
                 +998 71 200 22 11
               </div>
               <div className="flex items-center text-xs text-gray-500">
-                <Clock className="h-3 w-3 mr-1" />
                 Ежедневно с 09:00 до 22:00
               </div>
-            </div>
+            </div> */}
 
-            <div className="flex items-center space-x-2">
-              <button 
+            {/* <div className="flex items-center space-x-2"> */}
+              {/* <button 
                 onClick={() => onPageChange ? onPageChange('wishlist') : null}
                 className="relative p-2 text-gray-600 hover:text-blue-600 transition-colors"
               >
@@ -59,16 +57,16 @@ const Header = ({
                     {wishlistCount}
                   </span>
                 )}
-              </button>
-              <button 
+              </button> */}
+              {/* <button 
                 onClick={() => onPageChange ? onPageChange('user') : null}
                 className="relative p-2 text-gray-600 hover:text-blue-600 transition-colors"
                 aria-label="User profile"
               >
                 <User className="h-5 w-5" />
-              </button>
+              </button> */}
 
-              <button 
+              {/* <button 
                 onClick={() => onPageChange ? onPageChange('cart') : null}
                 className="relative p-2 bg-gradient-to-r from-blue-600 to-blue-400 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all transform hover:scale-105"
               >
@@ -78,13 +76,12 @@ const Header = ({
                     {cartItemsCount}
                   </span>
                 )}
-              </button>
-            </div>
-          </div>
+              </button> */}
+            {/* </div> */}
+          {/* </div> */}
         </div>
       </header>
     </div>
   );
-};
 
 export default Header;
